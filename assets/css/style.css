@@ -1,0 +1,885 @@
+/*
+ * UDM Marketplace - Main Stylesheet
+ *
+ * This provides basic styling for the entire application.
+ */
+
+/* --- Global & Variables --- */
+:root {
+    /* ** UPDATED: Set primary color to UDM Green (slightly lighter) ** */
+    --primary-color: #015B2E; /* Was #014421, brightened for visibility */
+    --primary-color-dark: #014421; /* The original dark green, for hover */
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+#wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#main-content {
+    flex-grow: 1;
+    padding: 2rem 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 1rem;
+    line-height: 1.3;
+}
+
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; }
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Navigation Bar --- */
+#main-nav {
+    /* ** UPDATED: Matched UDM Portal Header ** */
+    background-color: var(--primary-color); /* Green background */
+    border-bottom: 1px solid #00331A; /* Darker green border */
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* RE-ADDED THIS LINE - Ito ang tamang fix */
+}
+#main-nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    /* ** UPDATED: White text ** */
+    color: #ffffff;
+}
+.nav-logo:hover {
+    text-decoration: none;
+    /* ** UPDATED: Lighter white on hover ** */
+    color: #f0f0f0;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+.nav-links li {
+    margin-left: 1.5rem;
+}
+.nav-links a {
+    font-weight: 500;
+    /* ** UPDATED: White text ** */
+    color: #ffffff;
+}
+/* ** ADDED: Hover effect for links ** */
+.nav-links a:hover {
+    color: #f0f0f0;
+    text-decoration: none;
+}
+
+/* ADDED: Hamburger Button */
+.nav-toggle-btn {
+    display: none; /* Hidden by default */
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+
+/* --- Footer --- */
+#footer {
+    background-color: var(--dark-color);
+    color: #fff;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: auto;
+}
+#footer p {
+    margin: 0.5rem 0;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.btn-primary:hover {
+    /* ** UPDATED: Fixed hover color ** */
+    background-color: var(--primary-color-dark); /* Was #0056b3 (blue) */
+    color: #fff;
+    text-decoration: none;
+}
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+.btn-secondary:hover {
+    background-color: #5a6268;
+    color: #fff;
+    text-decoration: none;
+}
+.btn-danger {
+    background-color: var(--danger-color);
+    color: #fff;
+}
+.btn-danger:hover {
+    background-color: #c82333;
+    color: #fff;
+    text-decoration: none;
+}
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.875rem;
+}
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+}
+button[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* --- Forms (Auth & Item) --- */
+.auth-container {
+    max-width: 500px;
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+.item-form {
+    max-width: 800px;
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin: 0 auto;
+}
+.auth-form, .item-form {
+    width: 100%;
+}
+.form-group {
+    margin-bottom: 1.25rem;
+}
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+}
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+.form-group-row {
+    display: flex;
+    gap: 1rem;
+}
+.form-group-row .form-group {
+    flex: 1;
+}
+.auth-switch {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+/* --- Messages (Success/Error) --- */
+.message {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid transparent;
+}
+.message-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+.message-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+.message-error p {
+    margin: 0;
+}
+
+/* --- Item Grid (Browse) --- */
+.filter-bar {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 2rem;
+}
+.filter-bar form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap; /* <-- ADDED */
+}
+.filter-bar input, .filter-bar select {
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+}
+/* ADDED: rule for number inputs */
+.filter-bar input[type="text"],
+.filter-bar input[type="number"],
+.filter-bar select {
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-family: var(--font-family);
+}
+.filter-bar input[type="text"] {
+    flex-grow: 1;
+}
+/* ADDED: Style for price inputs */
+.filter-bar .price-input {
+    width: 140px;
+}
+
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+        .filter-bar form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    /* ADDED: Make price inputs full-width on mobile */
+    .filter-bar .price-input {
+        width: 100%;
+    }
+}
+.item-card {
+    background-color: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+.item-card a {
+    color: var(--dark-color);
+    text-decoration: none;
+}
+.item-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: #eee;
+    border-bottom: 1px solid #eee;
+}
+.item-card-content {
+    padding: 1rem;
+}
+.item-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.item-card-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+.item-card-seller {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    margin-bottom: 0;
+}
+
+/* --- Product Page --- */
+.product-page-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+.product-image-container {
+    width: 100%;
+}
+.product-image-large {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+    border: 1px solid #eee;
+}
+.product-category {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+}
+.product-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+.product-price {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+.product-condition, .product-status {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+.product-description {
+    margin: 1.5rem 0;
+}
+.product-seller-info {
+    margin: 1.5rem 0;
+}
+.seller-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--light-color);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+}
+.seller-pic {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.seller-card div p {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    margin-bottom: 0;
+}
+.product-actions {
+    margin-top: 2rem;
+}
+
+/* --- Dashboard & Tables --- */
+/* ** UPDATED: Changed grid layout to be responsive ** */
+.dashboard-grid, .admin-data-grid, .profile-grid {
+    display: grid;
+    /* grid-template-columns: 1fr 1fr; */ /* Old */
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); /* New */
+    gap: 2rem;
+}
+.dashboard-section, .admin-data-section, .profile-section {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+.data-table th, .data-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    vertical-align: middle;
+}
+.data-table th {
+    background-color: #f9f9f9;
+    font-weight: 600;
+}
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+.table-thumb {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    margin-right: 1rem;
+    vertical-align: middle;
+}
+.highlight-row {
+    background-color: #fffbed;
+    border-left: 4px solid var(--warning-color);
+}
+.profile-pic-preview {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    border: 2px solid #eee;
+}
+
+
+/* --- Status Labels --- */
+.status-available { color: var(--success-color); font-weight: 600; }
+.status-sold { color: var(--danger-color); font-weight: 600; }
+.status-pending { color: var(--warning-color); font-weight: 600; }
+.status-deleted { color: var(--secondary-color); font-weight: 600; }
+
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    /* ** UPDATED: Removed 1fr override, as grid is now responsive ** */
+    .product-page-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    /* UPDATED: Main Nav Container */
+    #main-nav .container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    /* ADDED: Show hamburger button */
+    .nav-toggle-btn {
+        display: block;
+    }
+
+    /* ADDED: Mobile menu styles */
+    .nav-links {
+        display: none; /* Hide by default */
+        position: absolute;
+        top: 100%; /* Position below nav bar */
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-color-dark);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        z-index: 1001; /* UPDATED: Itinago ito sa likod ng nav bar (na may z-index: 1000). Ginawa kong 1001. */
+    }
+    /* UPDATED: Changed .nav-links.is-open to #nav-links-menu.is-open for higher specificity */
+    #nav-links-menu.is-open {
+        display: flex; /* REMOVED !important - Hindi na kailangan */
+    }
+    .nav-links li {
+        margin: 0;
+        width: 100%;
+    }
+    .nav-links a {
+        padding: 0.75rem 1.5rem;
+        display: block;
+        width: 100%;
+    }
+    /* END: Mobile menu styles */
+    
+    .filter-bar form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .form-group-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* --- (This comment is now just a separator) --- */
+.inbox-search-bar {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 2rem;
+}
+.inbox-search-bar form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.inbox-search-bar input[type="search"] {
+    flex-grow: 1;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+}
+@media (max-width: 768px) {
+    .inbox-search-bar form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .inbox-search-bar .btn {
+        width: 100%;
+    }
+}
+
+/* --- Nav Badge --- */
+.nav-badge {
+    background-color: var(--danger-color);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    position: relative;
+    top: -8px;
+    left: -2px;
+}
+
+/* --- Inbox Page --- */
+.inbox-container {
+    background-color: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+.inbox-container h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 1rem 1.5rem 0.5rem;
+    color: var(--secondary-color);
+}
+.inbox-item {
+    display: flex;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #eee;
+    text-decoration: none;
+    color: var(--dark-color);
+    transition: background-color 0.2s ease;
+}
+.inbox-item:last-child {
+    border-bottom: none;
+}
+.inbox-item:hover {
+    background-color: #f9f9f9;
+}
+.inbox-item.inbox-unread {
+    background-color: #fdfbf3;
+    font-weight: 600;
+}
+.inbox-user-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1rem;
+}
+.inbox-content {
+    flex-grow: 1;
+}
+.inbox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+.inbox-user-name {
+    font-size: 1.1rem;
+}
+.inbox-date {
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+}
+.inbox-snippet {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0;
+}
+.inbox-snippet strong {
+    color: var(--dark-color);
+}
+
+/* --- Chat Thread Page --- */
+.chat-container {
+    background-color: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    display: flex;
+    flex-direction: column;
+    height: 70vh; /* UPDATED: Made chat taller */
+}
+.chat-box {
+    flex-grow: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.message-bubble {
+    max-width: 70%;
+    padding: 0.75rem 1rem;
+    border-radius: 15px;
+    line-height: 1.4;
+}
+.message-bubble p {
+    margin: 0;
+    word-wrap: break-word;
+}
+/* ADDED: Styling for chat images */
+.chat-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 250px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+.message-bubble p + .message-date {
+    margin-top: 5px; /* Add space if there is text */
+}
+.chat-image-link + p {
+    margin-top: 8px; /* Add space if there is an image AND text */
+}
+/* END ADDED */
+
+.message-bubble .message-date {
+    font-size: 0.75rem;
+    color: #777;
+    display: block;
+    margin-top: 5px;
+    text-align: right;
+}
+.message-sent {
+    background-color: var(--primary-color);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+.message-sent .message-date {
+    color: #eee;
+}
+.message-received {
+    background-color: #e9e9e9;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+.chat-form {
+    display: flex;
+    border-top: 1px solid #ddd;
+    padding: 1rem;
+    align-items: flex-end; /* Align items to bottom */
+}
+.chat-form textarea {
+    flex-grow: 1;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    resize: none;
+    height: 50px; /* UPDATED: Set fixed height */
+    max-height: 120px; /* ADDED: Set max height */
+    margin-right: 0.5rem; /* UPDATED: Reduced margin */
+    font-family: var(--font-family);
+}
+/* ADDED: Styles for file input */
+.chat-file-input {
+    display: none; /* Hide the actual input */
+}
+.chat-file-label {
+    padding: 0.75rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0; /* Override btn margin */
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+.chat-file-label:hover {
+    background-color: #5a6268;
+    color: #fff;
+}
+/* ADDED: Styles for image preview */
+.image-preview-container {
+    padding: 0 1rem 1rem 1rem;
+    border-top: 1px solid #eee;
+}
+.preview-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-top: 10px;
+}
+.preview-image {
+    max-height: 80px;
+    border-radius: var(--border-radius);
+    border: 1px solid #ddd;
+}
+.preview-close-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--danger-color);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    font-weight: bold;
+}
+.preview-error {
+    color: var(--danger-color);
+    font-size: 0.9rem;
+    padding-top: 10px;
+    display: block;
+}
+/* END ADDED */
+
+
+.chat-form button {
+    white-space: nowrap;
+    height: 50px; /* Match textarea height */
+}
+
+/* --- Status Labels (Added out_of_stock) --- */
+.status-available { color: var(--success-color); font-weight: 600; }
+.status-sold { color: var(--danger-color); font-weight: 600; }
+.status-out_of_stock { color: var(--danger-color); font-weight: 600; } /* New */
+.status-pending { color: var(--warning-color); font-weight: 600; }
+.status-deleted { color: var(--secondary-color); font-weight: 600; }
+
+/* ** ADD THESE NEW STATUSES ** */
+.status-completed { color: var(--success-color); font-weight: 600; }
+.status-voided { color: var(--secondary-color); font-weight: 600; text-decoration: line-through; }
+.status-cancelled { color: var(--secondary-color); font-weight: 600; text-decoration: line-through; }
+
+/* Highlight for pending orders */
+.pending-order-row {
+    background-color: #fffbed !important;
+    border-left: 4px solid var(--warning-color);
+    font-weight: 600;
+}
+
+/* ADDED: Class for responsive tables */
+.table-responsive-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+/* --- Custom Confirm Modal --- */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    padding: 1rem;
+}
+.modal-backdrop.is-visible {
+    opacity: 1;
+}
+.modal-content {
+    background: #fff;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 450px;
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+}
+.modal-backdrop.is-visible .modal-content {
+    transform: scale(1);
+}
+.modal-content h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+.modal-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+/* --- End Custom Confirm Modal --- */
